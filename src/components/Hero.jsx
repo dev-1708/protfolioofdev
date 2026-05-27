@@ -60,7 +60,7 @@ const Hero = () => {
 
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[100px] sm:rounded-[150px] overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl">
             <img
-              src="https://media.licdn.com/dms/image/v2/D5603AQGICmH5QymU9Q/profile-displayphoto-scale_400_400/B56Zme5HbkG4Ag-/0/1759307399207?e=1777507200&v=beta&t=W8fF8Hnz-xw3pskDQzWxYV0zxaLWkL1JfGQ8Z2D817Y"
+              src="/devpp.jpg"
               alt="Profile"
               className="w-full h-full object-cover"
             />
