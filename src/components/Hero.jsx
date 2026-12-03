@@ -31,7 +31,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             {/* Download CV Button */}
             <a
-              href="/cv.pdf"
+              href="/GURUDEV S HIREMATH - RESUME.pdf"
               download
               className="flex items-center gap-2 px-8 py-3 rounded-full bg-brand-primary text-white font-medium hover:bg-blue-600 transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-primary/30 w-full sm:w-auto justify-center"
             >
