@@ -1,34 +1,117 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #3b82f6;
-  --color-brand-secondary: #8b5cf6;
-  --color-dark-bg: #0f172a;
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-glass-bg: rgba(255, 255, 255, 0.05);
+  --color-brand-primary: #ff4d00;
+  --color-brand-secondary: #eab308;
+  --color-brand-accent: #10b981;
+  --color-dark-bg: #0c0c0e;
+  --color-paper: #f4f1ea;
+  --color-ink: #111111;
+  --color-glass-border: rgba(17, 17, 17, 0.16);
+  --color-glass-bg: rgba(255, 255, 255, 0.72);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-gradient: gradient-x 8s ease infinite;
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Gritty editorial card & surface */
 @utility glass {
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-glass-border);
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.dark .glass {
+  background: rgba(20, 20, 24, 0.85);
+  border: 2px solid rgba(244, 241, 234, 0.22);
+  box-shadow: 4px 4px 0px rgba(255, 77, 0, 0.45);
 }
 
 @utility glass-dark {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid rgba(244, 241, 234, 0.2);
+  box-shadow: 4px 4px 0px rgba(255, 77, 0, 0.45);
+}
+
+@utility card-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.dark .card-hover:hover {
+  box-shadow: 6px 6px 0px rgba(255, 77, 0, 0.7);
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, var(--color-brand-primary), var(--color-brand-secondary), var(--color-brand-primary));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 6s ease infinite;
 }
 
 body {
-  @apply bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300;
+  @apply bg-[#f4f1ea] dark:bg-[#0c0c0e] text-[#111111] dark:text-[#f4f1ea] transition-colors duration-300 antialiased;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+    radial-gradient(at 15% 10%, rgba(255, 77, 0, 0.08) 0px, transparent 45%),
+    radial-gradient(at 85% 85%, rgba(234, 179, 8, 0.08) 0px, transparent 45%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(rgba(244, 241, 234, 0.07) 1px, transparent 1px),
+    radial-gradient(at 15% 10%, rgba(255, 77, 0, 0.14) 0px, transparent 45%),
+    radial-gradient(at 85% 85%, rgba(234, 179, 8, 0.1) 0px, transparent 45%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: #ff4d00;
+  color: #ffffff;
 }
 
 /* Custom scrollbar */
@@ -37,13 +120,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-slate-900;
+  @apply bg-[#f4f1ea] dark:bg-[#0c0c0e];
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  @apply bg-neutral-400 dark:bg-neutral-700;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-slate-600;
+  background: #ff4d00;
 }

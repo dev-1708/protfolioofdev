@@ -14,11 +14,12 @@ const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="flex-1 text-center lg:text-left"
         >
-          <span className="inline-block py-1 px-3 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-semibold tracking-wider mb-4 border border-brand-primary/20">
+          <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-brand-primary/10 text-brand-primary text-xs sm:text-sm font-semibold tracking-widest uppercase mb-5 border border-brand-primary/25 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
             WELCOME TO MY WORLD
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-4">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Gurudev S Hiremath</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight mb-4">
+            Hi, I'm <span className="text-gradient">Gurudev S Hiremath</span>
           </h1>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-700 dark:text-slate-300 mb-6">
             Information Science <br className="hidden lg:block" /> Engineering Student
@@ -33,7 +34,7 @@ const Hero = () => {
             <a
               href="/GURUDEV S HIREMATH - RESUME.pdf"
               download
-              className="flex items-center gap-2 px-8 py-3 rounded-full bg-brand-primary text-white font-medium hover:bg-blue-600 transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-primary/30 w-full sm:w-auto justify-center"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-semibold shadow-lg shadow-brand-primary/25 hover:shadow-xl hover:shadow-brand-primary/40 transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto justify-center"
             >
               <FiDownload /> Download CV
             </a>
@@ -41,7 +42,7 @@ const Hero = () => {
             {/* Contact Button */}
             <a
               href="#contact"
-              className="flex items-center gap-2 px-8 py-3 rounded-full glass hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-medium transition-all transform hover:-translate-y-1 hover:shadow-lg w-full sm:w-auto justify-center"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-full glass hover:border-brand-primary/40 text-slate-800 dark:text-white font-semibold transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto justify-center"
             >
               <FiMail /> Contact Me
             </a>
@@ -56,9 +57,9 @@ const Hero = () => {
           className="flex-1 flex justify-center lg:justify-end relative"
         >
           {/* Decorative elements */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-[100px] sm:rounded-[150px] rotate-12 blur-2xl opacity-30 animate-pulse"></div>
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary via-brand-secondary to-brand-accent rounded-[100px] sm:rounded-[150px] rotate-12 blur-3xl opacity-35 animate-pulse"></div>
 
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[100px] sm:rounded-[150px] overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl">
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[100px] sm:rounded-[150px] overflow-hidden border-4 border-white/80 dark:border-slate-800/90 shadow-2xl ring-1 ring-brand-primary/20 animate-float">
             <img
               src="/devpp.jpg"
               alt="Profile"

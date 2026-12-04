@@ -1,21 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiSend } from 'react-icons/fi';
+import { FiMail, FiPhone } from 'react-icons/fi';
 import { FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Simulate form submission
-    alert('Message sent successfully! (Demo)');
-    setFormData({ name: '', email: '', message: '' });
-  };
 
   const socialLinks = [
     { icon: <FiMail />, href: "mailto:gurudevhiremath17@gmail.com", label: "Email" },
@@ -39,20 +27,41 @@ const Contact = () => {
         <div className="w-20 h-1.5 bg-gradient-to-r from-brand-primary to-brand-secondary mx-auto rounded-full"></div>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div className="max-w-2xl mx-auto">
         {/* Contact Info */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           className="space-y-8"
         >
           <div className="glass p-8 rounded-2xl">
             <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-4">Let's Connect</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
               I'm currently looking for new opportunities, and my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
             </p>
+
+            <div className="space-y-3 mb-8">
+              <a
+                href="mailto:gurudevhiremath17@gmail.com"
+                className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-brand-primary dark:hover:text-brand-primary transition-colors"
+              >
+                <span className="w-10 h-10 flex items-center justify-center rounded-full glass text-brand-primary">
+                  <FiMail />
+                </span>
+                <span className="font-medium break-all">gurudevhiremath17@gmail.com</span>
+              </a>
+              <a
+                href="tel:+916361130986"
+                className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-brand-primary dark:hover:text-brand-primary transition-colors"
+              >
+                <span className="w-10 h-10 flex items-center justify-center rounded-full glass text-brand-primary">
+                  <FiPhone />
+                </span>
+                <span className="font-medium">+91 6361130986</span>
+              </a>
+            </div>
 
             <div className="flex flex-wrap gap-4">
               {socialLinks.map((social, idx) => (
@@ -71,62 +80,6 @@ const Contact = () => {
               ))}
             </div>
           </div>
-        </motion.div>
-
-        {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <form onSubmit={handleSubmit} className="glass p-8 rounded-[2rem] space-y-6">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-primary/50 focus:border-transparent transition-all dark:text-white"
-                placeholder="John Doe"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-primary/50 focus:border-transparent transition-all dark:text-white"
-                placeholder="john@example.com"
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows="4"
-                className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-primary dark:focus:ring-brand-primary/50 focus:border-transparent transition-all dark:text-white resize-none"
-                placeholder="Hello, I'd like to talk about..."
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-brand-primary hover:bg-blue-600 text-white font-medium transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-primary/30"
-            >
-              Send Message <FiSend />
-            </button>
-          </form>
         </motion.div>
       </div>
     </section>
