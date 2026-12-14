@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Achievements', href: '#achievements' },
   { name: 'Certificates', href: '#certificates' },
   { name: 'Contact', href: '#contact' },
@@ -40,12 +42,12 @@ const Navbar = ({ darkMode, toggleTheme }) => {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="relative text-slate-600 dark:text-slate-300 hover:text-brand-primary dark:hover:text-white transition-colors font-medium text-sm tracking-wide after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-brand-primary after:to-brand-secondary after:transition-all after:duration-300 hover:after:w-full"
+                className="px-3.5 py-1.5 rounded-lg border border-transparent hover:border-[#00ff9c]/40 hover:bg-[#00ff9c]/10 text-slate-600 dark:text-slate-300 hover:text-[#00ff9c] transition-all duration-200 font-mono text-sm tracking-wide"
               >
                 {link.name}
               </a>
@@ -53,7 +55,7 @@ const Navbar = ({ darkMode, toggleTheme }) => {
 
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-full glass hover:scale-105 hover:border-brand-primary/40 transition-all duration-200 cursor-pointer"
+              className="ml-2 p-2.5 rounded-lg glass hover:scale-105 hover:border-[#00ff9c]/50 transition-all duration-200 cursor-pointer"
               aria-label="Toggle Dark Mode"
             >
               {darkMode ? <BsSun className="text-lg text-amber-400" /> : <BsMoon className="text-lg text-slate-700" />}
